@@ -1,0 +1,9 @@
+{
+  "name": "learn-skill",
+  "description": "Capture session learnings and update a repository's existing Claude Code skills, with evidence, confirmation, snapshots, and validation.",
+  "version": "1.0.0",
+  "author": {
+    "name": "alwaghani"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "learn-skill-marketplace",
+  "description": "Claude Code skills that make repository agents better over time.",
+  "owner": {
+    "name": "alwaghani"
+  },
+  "plugins": [
+    {
+      "name": "learn-skill",
+      "source": "./plugins/learn-skill",
+      "description": "Capture session learnings and update a repository's existing Claude Code skills, with evidence, confirmation, snapshots, and validation.",
+      "version": "1.0.0",
+      "author": {
+        "name": "alwaghani"
+      },
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": [
+        "claude-code",
+        "agent-skills",
+        "skills",
+        "learning",
+        "self-improvement"
+      ]
+    }
+  ]
+}
