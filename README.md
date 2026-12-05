@@ -1,14 +1,16 @@
-# Learn Skill
+# Skillgraft
+
+*Graft what you learned onto the skills you already have.*
 
 A Claude Code skill that turns a correction from the current session into a
 durable update to your repository's existing skills.
 
-[![test](https://github.com/alwaghani/learn-skill/actions/workflows/test.yml/badge.svg)](https://github.com/alwaghani/learn-skill/actions/workflows/test.yml)
+[![test](https://github.com/alwaghani/skillgraft/actions/workflows/test.yml/badge.svg)](https://github.com/alwaghani/skillgraft/actions/workflows/test.yml)
 
 ## Why
 
 You correct a workflow, the agent gets it right, and the session ends. Next
-week the same skill recommends the same wrong step. Learn Skill closes that
+week the same skill recommends the same wrong step. Skillgraft closes that
 loop: it extracts the correction, checks it against the skill, shows you a
 before/after diff, snapshots the skill, edits it, and validates the result.
 
@@ -28,7 +30,7 @@ repository.
 - **Before/after confirmation.** You see the exact text that will change
   before anything is written.
 - **Reversible.** A persistent snapshot is created under
-  `$XDG_STATE_HOME/learn-skill/backups` (or `~/.local/state`), with an exact
+  `$XDG_STATE_HOME/skillgraft/backups` (or `~/.local/state`), with an exact
   restore command.
 - **Validated.** A bundled structural validator checks frontmatter, naming,
   size budgets, references, symlinks, and TOC requirements. Its 61-case
@@ -42,25 +44,25 @@ repository.
 ### As a Claude Code plugin (recommended)
 
 ```text
-/plugin marketplace add alwaghani/learn-skill
-/plugin install learn-skill@learn-skill-marketplace
+/plugin marketplace add alwaghani/skillgraft
+/plugin install skillgraft@skillgraft-marketplace
 ```
 
 Plugin skills are namespaced, so the command is:
 
 ```text
-/learn-skill:learn-skill
+/skillgraft:skillgraft
 ```
 
 ### Manual install
 
 ```bash
-git clone https://github.com/alwaghani/learn-skill.git
+git clone https://github.com/alwaghani/skillgraft.git
 mkdir -p ~/.claude/skills
-cp -R learn-skill/plugins/learn-skill/skills/learn-skill ~/.claude/skills/
+cp -R skillgraft/plugins/skillgraft/skills/skillgraft ~/.claude/skills/
 ```
 
-The standalone command is then `/learn-skill`.
+The standalone command is then `/skillgraft`.
 
 ## Usage
 
@@ -108,10 +110,11 @@ skills in monorepos (for example `apps/web/.claude/skills/deploy`).
 ## Development
 
 ```bash
-python3 -I plugins/learn-skill/skills/learn-skill/scripts/test_validate_skill.py
-python3 -I plugins/learn-skill/skills/learn-skill/scripts/validate_skill.py \
-  plugins/learn-skill/skills/learn-skill
-claude plugin validate --strict --profile directory .
+python3 -I plugins/skillgraft/skills/skillgraft/scripts/test_validate_skill.py
+python3 -I plugins/skillgraft/skills/skillgraft/scripts/validate_skill.py \
+  plugins/skillgraft/skills/skillgraft
+claude plugin validate --strict .
+claude plugin validate --strict --profile directory plugins/skillgraft
 ```
 
 ## Repository layout
@@ -119,9 +122,9 @@ claude plugin validate --strict --profile directory .
 ```text
 .
 ├── .claude-plugin/marketplace.json
-├── plugins/learn-skill/
+├── plugins/skillgraft/
 │   ├── .claude-plugin/plugin.json
-│   └── skills/learn-skill/
+│   └── skills/skillgraft/
 │       ├── SKILL.md
 │       ├── references/update-guidelines.md
 │       └── scripts/

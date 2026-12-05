@@ -1,9 +1,9 @@
 ---
-name: learn-skill
+name: skillgraft
 description: Capture what was learned in this session and update the repository's existing agent skills (.claude/skills/*/SKILL.md). Use when the user says "learn this", "learn from this session", "catat ini di skill", "update skill-nya", "flow tadi kurang tepat", "jangan diulang", or when a workflow was corrected and the fix should persist for future sessions. Also use when a skill was followed but produced a wrong result and the fix is now known. Do not use for general learning ("learn Rust"), for taking notes, or to write memory or CLAUDE.md; this skill only edits skills that live in the repository.
 ---
 
-# Learn Skill
+# Skillgraft
 
 Turn the current session into a durable improvement to the repository's skills.
 
@@ -130,7 +130,7 @@ esac
 Then snapshot. `<skill-dir>` must not end with a slash:
 
 ```bash
-state="${XDG_STATE_HOME:-$HOME/.local/state}/learn-skill/backups"
+state="${XDG_STATE_HOME:-$HOME/.local/state}/skillgraft/backups"
 mkdir -p "$state"
 skill_name=$(basename "<skill-dir>")
 [ -n "$skill_name" ] || { echo "refusing: empty skill name"; exit 1; }
@@ -171,16 +171,16 @@ Never use `MUST` or `ALWAYS` in caps as a substitute for reasoning. If a rule is
 ### 7. Validate
 
 ```bash
-python3 -I "${CLAUDE_SKILL_DIR:-$HOME/.claude/skills/learn-skill}/scripts/validate_skill.py" "<skill-dir>"
+python3 -I "${CLAUDE_SKILL_DIR:-$HOME/.claude/skills/skillgraft}/scripts/validate_skill.py" "<skill-dir>"
 ```
 
 Run this on every skill touched: the primary target, any skill changed by propagation, and any newly created skill. A change is not done until each one passes.
 
-If this skill was copied into another location, replace the `$HOME/.claude/skills/learn-skill` fallback with that actual path.
+If this skill was copied into another location, replace the `$HOME/.claude/skills/skillgraft` fallback with that actual path.
 
 Fix errors. Treat warnings (body over 500 lines, unreferenced files, missing table of contents) as things to address or consciously accept.
 
-The validator checks structure, not meaning. A wrong learning written neatly still passes, which is why step 4 exists. If you change the validator itself, run its self-test: `python3 -I "${CLAUDE_SKILL_DIR:-$HOME/.claude/skills/learn-skill}/scripts/test_validate_skill.py"`.
+The validator checks structure, not meaning. A wrong learning written neatly still passes, which is why step 4 exists. If you change the validator itself, run its self-test: `python3 -I "${CLAUDE_SKILL_DIR:-$HOME/.claude/skills/skillgraft}/scripts/test_validate_skill.py"`.
 
 ### 8. Report
 

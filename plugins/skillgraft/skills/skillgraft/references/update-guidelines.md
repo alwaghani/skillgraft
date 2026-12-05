@@ -37,7 +37,7 @@ That is why detail belongs in `references/` and why the body must say *when* to 
 
 ### Where skills live
 
-- `.claude/skills/<name>/SKILL.md` — project skills, committed to the repository. This is what `learn-skill` edits.
+- `.claude/skills/<name>/SKILL.md` — project skills, committed to the repository. This is what `skillgraft` edits.
 - A nested `<subdir>/.claude/skills/<name>/SKILL.md` also loads when Claude Code works in that subdirectory. Resolve that skill's project references against the directory owning its `.claude` tree, not the git root.
 - `~/.claude/skills/<name>/SKILL.md` — personal skills, available across projects.
 - Plugin skills — installed under `~/.claude/plugins/**`; read-only, because plugin updates overwrite them.

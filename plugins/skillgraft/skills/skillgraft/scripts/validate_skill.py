@@ -396,7 +396,7 @@ def extract_fenced_references(body: str) -> set[str]:
     text = fenced_text(body)
     refs = scan_refs(text)
     # Commands often embed a skill path after other path segments, e.g.
-    # .../learn-skill/scripts/validate_skill.py; the token regex deliberately
+    # .../skillgraft/scripts/validate_skill.py; the token regex deliberately
     # ignores those in prose, but here they are safe to count when they exist.
     for match in re.finditer(
         r"/((?:references|scripts|assets)/[^\s)\]>`\"',;]+)", text
@@ -739,7 +739,7 @@ def discover() -> list[Path]:
     found: dict[str, Path] = {}
     for path in root.glob("**/.claude/skills/*/SKILL.md"):
         if any(
-            part in {".git", "node_modules", ".learn-skill-backups"}
+            part in {".git", "node_modules", ".skillgraft-backups"}
             for part in path.parts
         ):
             continue

@@ -4,7 +4,7 @@
 
 Please report security issues privately through GitHub Security Advisories:
 
-https://github.com/alwaghani/learn-skill/security/advisories/new
+https://github.com/alwaghani/skillgraft/security/advisories/new
 
 Do not open a public issue for a suspected vulnerability.
 

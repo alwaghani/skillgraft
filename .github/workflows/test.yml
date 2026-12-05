@@ -32,8 +32,8 @@ jobs:
       - name: Validate JSON manifests
         run: |
           python -m json.tool .claude-plugin/marketplace.json > /dev/null
-          python -m json.tool plugins/learn-skill/.claude-plugin/plugin.json > /dev/null
+          python -m json.tool plugins/skillgraft/.claude-plugin/plugin.json > /dev/null
       - name: Run validator self-test
         run: >-
           python -I
-          plugins/learn-skill/skills/learn-skill/scripts/test_validate_skill.py
+          plugins/skillgraft/skills/skillgraft/scripts/test_validate_skill.py

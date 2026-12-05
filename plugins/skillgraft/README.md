@@ -1,4 +1,4 @@
-# learn-skill
+# skillgraft
 
 A Claude Code plugin that turns a correction from the current session into a
 durable update to your repository's existing skills.
@@ -11,9 +11,9 @@ pushes on its own.
 ## Install
 
 ```text
-/plugin marketplace add alwaghani/learn-skill
-/plugin install learn-skill@learn-skill-marketplace
+/plugin marketplace add alwaghani/skillgraft
+/plugin install skillgraft@skillgraft-marketplace
 ```
 
-Then run `/learn-skill:learn-skill`. See the [repository README](../../README.md)
+Then run `/skillgraft:skillgraft`. See the [repository README](../../README.md)
 for requirements, safety rules, and development instructions.

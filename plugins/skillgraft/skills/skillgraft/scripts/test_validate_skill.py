@@ -18,7 +18,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-BASE = Path(tempfile.gettempdir()) / "learn-skill-tests"
+BASE = Path(tempfile.gettempdir()) / "skillgraft-tests"
 REPO = BASE / "repo"
 VALIDATOR = Path(__file__).resolve().with_name("validate_skill.py")
 RESULTS: list[tuple[bool, str, list[str], str]] = []

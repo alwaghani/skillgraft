@@ -1,15 +1,15 @@
 {
-  "name": "learn-skill-marketplace",
+  "name": "skillgraft-marketplace",
   "description": "Claude Code skills that make repository agents better over time.",
   "owner": {
     "name": "alwaghani"
   },
   "plugins": [
     {
-      "name": "learn-skill",
-      "source": "./plugins/learn-skill",
+      "name": "skillgraft",
+      "source": "./plugins/skillgraft",
       "description": "Capture session learnings and update a repository's existing Claude Code skills, with evidence, confirmation, snapshots, and validation.",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "author": {
         "name": "alwaghani"
       },
